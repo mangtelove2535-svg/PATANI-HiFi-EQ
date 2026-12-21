@@ -91,7 +91,7 @@ class MainActivity : Activity() {
     private fun applyPreset(mode:Int){
         val e=eq ?: return; val n=e.numberOfBands
         for(i in 0 until n){
-            val pos = if(n==1) 0.5 else i.toDouble()/(n-1)
+            val pos = if(n.toInt()==1) 0.5 else i.toDouble()/(n-1)
             val db = when(mode){ 1-> (1-pos)*7-1; 2-> if(pos in 0.3..0.7) 4.0 else -1.0; 3-> kotlin.math.abs(pos-0.5)*10-1; else->0.0 }
             val v=(db*100).roundToInt().coerceIn(e.bandLevelRange[0].toInt(), e.bandLevelRange[1].toInt())
             try{e.setBandLevel(i.toShort(), v.toShort())}catch(_:Exception){}
